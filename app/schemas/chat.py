@@ -11,4 +11,5 @@ class ChatRequest(BaseModel):
     """一次提问的请求"""
 
     question: str = Field(min_length=1, description="用户问题")
+    turn_id: str = Field(min_length=1, description="本轮对话唯一标识，用于识别同一轮的重复工具调用")
     history: list[ChatMessage] = Field(default_factory=list)

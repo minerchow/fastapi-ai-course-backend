@@ -9,3 +9,7 @@ wheels/
 # Virtual environments
 .venv
 .env
+
+# run_all.py 运行产物
+logs/
+.run_all.pid

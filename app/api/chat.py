@@ -19,7 +19,7 @@ async def ask(
 ):
     """接收问题和历史消息，返回完整的助手回答"""
     authorization = request.headers.get("Authorization") or ""
-    data = await agent_service.ask(body.question, body.history, authorization)
+    data = await agent_service.ask(body.question, body.history, authorization, body.turn_id)
     return Response.success(data=data)
 
 
@@ -32,7 +32,7 @@ async def stream(
     authorization = request.headers.get("Authorization") or ""
     return StreamingResponse(
         # 传入异步生成器，由 StreamingResponse 逐项读取，这里不写 await。
-        agent_service.stream_ask(body.question, body.history, authorization),
+        agent_service.stream_ask(body.question, body.history, authorization, body.turn_id),
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
-    )   
+    )

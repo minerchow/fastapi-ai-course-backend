@@ -22,6 +22,14 @@ class Settings(BaseSettings):
     # 不是框架默认值；增加中间件或改变执行图后，需要重新验证预算
     AGENT_RECURSION_LIMIT: int = 14
 
+    # 向量模型与对话模型分开配置。
+    EMBEDDING_API_KEY: str = ""
+    EMBEDDING_BASE_URL: str = "https://api.siliconflow.cn/v1"
+    EMBEDDING_MODEL: str = "BAAI/bge-m3"
+    CHROMA_COLLECTION: str = "course_docs"
+    CHROMA_HOST: str = "127.0.0.1"
+    CHROMA_PORT: int = 8002
+
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env", env_file_encoding="utf-8"
     )
@@ -48,3 +56,5 @@ ALLOWED_EXTENSIONS = {
     ".zip",
 }
 STUDY_PLAN_MAX_LENGTH = 2000
+KB_DIR = BASE_DIR / "data" / "kb"
+KB_DIR.mkdir(parents=True, exist_ok=True)
